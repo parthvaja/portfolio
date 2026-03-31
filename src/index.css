@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 2%;
+    --foreground: 230 20% 93%;
+    --card: 230 15% 5%;
+    --card-foreground: 230 20% 93%;
+    --popover: 230 15% 5%;
+    --popover-foreground: 230 20% 93%;
+    --primary: 250 90% 68%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 230 15% 8%;
+    --secondary-foreground: 230 20% 93%;
+    --muted: 225 10% 15%;
+    --muted-foreground: 222 10% 46%;
+    --accent: 157 78% 62%;
+    --accent-foreground: 220 20% 2%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 230 10% 12%;
+    --input: 230 10% 12%;
+    --ring: 250 90% 68%;
+    --radius: 0.5rem;
+
+    --amber: 38 90% 69%;
+    --surface: 230 15% 5%;
+
+    --sidebar-background: 230 15% 5%;
+    --sidebar-foreground: 230 20% 93%;
+    --sidebar-primary: 250 90% 68%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 230 15% 8%;
+    --sidebar-accent-foreground: 230 20% 93%;
+    --sidebar-border: 230 10% 12%;
+    --sidebar-ring: 250 90% 68%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: hsl(var(--surface)); }
+::-webkit-scrollbar-thumb { background: hsl(var(--primary)); border-radius: 2px; }
+
+/* Text selection */
+::selection { background: rgba(124, 106, 247, 0.3); }
+
+/* Utilities */
+.font-mono { font-family: 'Space Mono', monospace !important; }
+.font-heading { font-family: 'Syne', sans-serif; font-weight: 800; }
+
+.text-gradient {
+  background: linear-gradient(135deg, #fff 0%, #a39df7 50%, #4eeaaa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.clip-skew {
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(124, 106, 247, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 106, 247, 0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Animations */
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.5); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.animate-blink { animation: blink 1s step-end infinite; }
+.animate-pulse-dot { animation: pulseDot 2s ease-in-out infinite; }
+.loader {
+  width: 20px; height: 20px;
+  border: 2px solid rgba(124, 106, 247, 0.2);
+  border-top-color: #7c6af7;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
