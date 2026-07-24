@@ -1,17 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Parth Vaja Software Engineer & ML Practitioner</title>
-    <meta name="description" content="Engineer who ships. MS Data Science @ UMBC, 4.0 GPA. 5M+ files processed, $200K saved. Seeking Summer 2026 internships in SWE, ML, Data Engineering." />
+    <title>Parth Vaja — Software & ML Engineer</title>
+    <meta name="description" content="Software & ML Engineer. MS Data Science @ UMBC. Building production systems, ML pipelines, and data infrastructure. Open to Fall 2026 internships and 2027 new-grad roles." />
     <meta name="author" content="Parth Vaja" />
-    <meta property="og:title" content="Parth Vaja Software Engineer & ML Practitioner" />
-    <meta property="og:description" content="Engineer who ships. 5M+ files, $200K saved, production systems at scale." />
+    <meta property="og:title" content="Parth Vaja — Software & ML Engineer" />
+    <meta property="og:description" content="Building production systems, ML pipelines, and data infrastructure. 5M+ files processed, $200K saved." />
     <meta property="og:type" content="website" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script>
+      // Restore theme before first paint to avoid flash
+      (function() {
+        var t = localStorage.getItem('theme');
+        if (t === 'light') document.documentElement.classList.remove('dark');
+        else document.documentElement.classList.add('dark');
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

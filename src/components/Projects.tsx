@@ -1,129 +1,163 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { Brain, TrendingUp, Bot, Shield, Search, ExternalLink } from "lucide-react";
-import AnimatedText from "@/components/ui/animated-underline-text";
+import { motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useRef, type MouseEvent as ReactMouseEvent } from "react";
+import { projects, social } from "@/content/site";
+import type { Project } from "@/content/site";
 
-const projects = [
-  {
-    icon: Brain,
-    title: "MindsetLens",
-    featured: true,
-    subtitle: "Agentic AI · Full-Stack",
-    desc: "Full-stack agentic AI platform. NLP pipeline classifies student learning mindsets using HuggingFace transformers. LangChain orchestrates Claude API workflows. JWT auth, PostgreSQL, Docker.",
-    metrics: ["82% F1-Score", "<200ms Inference", "90% Satisfaction", "200+ Students"],
-    stack: ["Python", "FastAPI", "React", "HuggingFace", "LangChain", "PostgreSQL", "Docker"],
-    github: "https://github.com/parthvaja/Adaptive-Learning-Mindset-Detector",
-    span: "col-span-12 md:col-span-7",
-  },
-  {
-    icon: TrendingUp,
-    title: "Tuition Payoff Optimizer",
-    subtitle: "Full-Stack · Financial Modeling",
-    desc: "Full-stack financial planning app. Monte Carlo simulation models market uncertainty across loan payoff vs investment scenarios.",
-    metrics: ["Monte Carlo Simulation", "Full-Stack TypeScript"],
-    stack: ["TypeScript", "React", "FastAPI", "Python", "Docker", "Chart.js"],
-    github: "https://github.com/parthvaja/TuitionPayoffOptimizer",
-    span: "col-span-12 md:col-span-5",
-  },
-  {
-    icon: Bot,
-    title: "CF AI Code Review Bot",
-    subtitle: "CI/CD · AI Integration",
-    desc: "AI-powered code review bot integrating with CI pipelines to provide contextual, intelligent feedback on pull requests.",
-    metrics: [],
-    stack: ["TypeScript", "AI Integration", "CI/CD", "GitHub Actions"],
-    github: "https://github.com/parthvaja/cf_ai_code_review_bot",
-    span: "col-span-12 md:col-span-4",
-  },
-  {
-    icon: Shield,
-    title: "PII Extraction System",
-    subtitle: "NLP · Legal Tech",
-    desc: "Production NLP pipeline extracting 60+ PII entity types from legal documents. Rule-based classifiers + statistical NLP + Apache Solr indexing.",
-    metrics: ["94% Accuracy", "60+ Entity Types", "100K+ Documents"],
-    stack: ["Java", "Stanford NLP", "OpenNLP", "Apache Solr", "Hadoop"],
-    github: "https://github.com/parthvaja/PII_Extraction",
-    span: "col-span-12 md:col-span-4",
-  },
-  {
-    icon: Search,
-    title: "Budget2Broker",
-    subtitle: "LLM · Financial AI",
-    desc: "AI-powered personal investment coach for beginners. Analyzes user budget to generate personalized stock market guidance.",
-    metrics: [],
-    stack: ["JavaScript", "LLM Integration", "Financial Modeling"],
-    github: "https://github.com/hutaa/Budget2Broker",
-    span: "col-span-12 md:col-span-4",
-  },
-];
+const ease = [0.16, 1, 0.3, 1] as const;
+
+function TiltCard({ project, delay }: { project: Project; delay: number }) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const mouseX = useMotionValue(0.5);
+  const mouseY = useMotionValue(0.5);
+
+  const rotateX = useSpring(useTransform(mouseY, [0, 1], [6, -6]), { damping: 20, stiffness: 200 });
+  const rotateY = useSpring(useTransform(mouseX, [0, 1], [-6, 6]), { damping: 20, stiffness: 200 });
+  const shineX = useTransform(mouseX, [0, 1], ["-100%", "200%"]);
+  const shineY = useTransform(mouseY, [0, 1], ["-100%", "200%"]);
+
+  const handleMouseMove = (e: ReactMouseEvent) => {
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    mouseX.set((e.clientX - rect.left) / rect.width);
+    mouseY.set((e.clientY - rect.top) / rect.height);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0.5);
+    mouseY.set(0.5);
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, delay, ease }}
+      className="mb-4"
+      style={{ perspective: 800 }}
+    >
+      <motion.div
+        ref={cardRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+        className="group relative"
+      >
+        {/* Glow border */}
+        <div className="absolute -inset-px rounded-xl bg-gradient-to-r from-accent/20 via-accent/5 to-accent/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm" />
+
+        <div className="relative border border-border rounded-xl p-6 bg-bg-subtle/50 overflow-hidden">
+          {/* Light reflection / shine */}
+          <motion.div
+            className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            style={{
+              background: `radial-gradient(circle at var(--shine-x) var(--shine-y), hsl(var(--accent) / 0.08) 0%, transparent 60%)`,
+              // @ts-expect-error css custom properties
+              "--shine-x": shineX,
+              "--shine-y": shineY,
+            }}
+          />
+
+          <div className="relative z-10">
+            <div className="flex items-baseline justify-between mb-2">
+              <div className="flex items-baseline gap-3">
+                <h3 className="text-text text-lg font-medium">
+                  {project.repo ? (
+                    <a href={project.repo} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors duration-150">
+                      {project.title}
+                    </a>
+                  ) : (
+                    project.title
+                  )}
+                </h3>
+                {project.featured && (
+                  <span className="font-mono text-[10px] text-accent tracking-tight">featured</span>
+                )}
+              </div>
+              <span className="font-mono text-xs text-text-faint tracking-tight">{project.year}</span>
+            </div>
+
+            <p className="text-text-muted text-sm leading-[1.65] mb-4">{project.blurb}</p>
+
+            {project.metrics && project.metrics.length > 0 && (
+              <div className="flex flex-wrap gap-2 mb-4">
+                {project.metrics.map((m) => (
+                  <span
+                    key={m.label}
+                    className="font-mono text-xs text-accent bg-accent/10 rounded-full px-2.5 py-0.5 tracking-tight"
+                  >
+                    {m.value} {m.label}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center gap-x-4">
+              <span className="font-mono text-xs text-text-faint tracking-tight">
+                {project.stack.join(", ")}
+              </span>
+
+              {project.repo && (
+                <a
+                  href={project.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs text-text-muted hover:text-accent transition-colors duration-150"
+                >
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M7 17l9.2-9.2M17 17V7H7" />
+                  </svg>
+                  View source
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
 
 export default function Projects() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+  const inView = useInView(ref, { once: true, margin: "-80px" });
+
+  const githubUrl = social.find((s) => s.label === "GitHub")?.url;
 
   return (
-    <section id="projects" className="py-24" ref={ref}>
-      <div className="max-w-7xl mx-auto px-6">
-        <motion.p className="font-mono text-muted-foreground text-sm mb-3" initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}}>
-          {"// projects"}
-        </motion.p>
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6 }} className="mb-14">
-          <h2 className="text-3xl md:text-4xl font-heading">
-            <AnimatedText text="What I've Built" textClassName="text-foreground" />
-          </h2>
-        </motion.div>
+    <section id="projects" className="py-20 max-w-grid mx-auto px-6" ref={ref}>
+      <motion.h2
+        className="text-text mb-10"
+        initial={{ opacity: 0, y: 8 }}
+        animate={inView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.4, ease }}
+      >
+        Projects
+      </motion.h2>
 
-        <div className="grid grid-cols-12 gap-4">
-          {projects.map((p, i) => {
-            const Icon = p.icon;
-            return (
-              <motion.div
-                key={p.title}
-                className={`${p.span} group relative`}
-                initial={{ opacity: 0, y: 30 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
-              >
-                {/* Glowing border on hover */}
-                <div className="absolute -inset-px rounded-xl bg-gradient-to-r from-primary/0 via-primary/0 to-accent/0 group-hover:from-primary/30 group-hover:via-primary/10 group-hover:to-accent/30 transition-all duration-500 blur-sm" />
-                <div className="relative bg-surface border border-border rounded-xl p-6 h-full flex flex-col">
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                        <Icon size={20} className="text-primary" />
-                      </div>
-                      {p.featured && (
-                        <span className="bg-primary/20 text-primary text-[10px] font-mono font-bold px-2 py-0.5 rounded">FEATURED</span>
-                      )}
-                    </div>
-                    <a href={p.github} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
-                      <ExternalLink size={16} />
-                    </a>
-                  </div>
-
-                  <h3 className="font-heading text-lg text-foreground mb-0.5">{p.title}</h3>
-                  <p className="font-mono text-muted-foreground text-xs mb-3">{p.subtitle}</p>
-                  <p className="text-foreground/70 text-sm leading-relaxed mb-4 flex-1">{p.desc}</p>
-
-                  {p.metrics.length > 0 && (
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {p.metrics.map((m) => (
-                        <span key={m} className="font-mono text-amber text-xs bg-amber/10 rounded px-2 py-0.5">{m}</span>
-                      ))}
-                    </div>
-                  )}
-
-                  <div className="flex flex-wrap gap-1.5">
-                    {p.stack.map((t) => (
-                      <span key={t} className="bg-secondary text-muted-foreground text-[10px] font-mono px-2 py-0.5 rounded-full border border-border">{t}</span>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
+      <div className="space-y-0">
+        {inView && projects.map((project, i) => (
+          <TiltCard key={project.title} project={project} delay={i * 0.04} />
+        ))}
       </div>
+
+      {githubUrl && (
+        <motion.p
+          className="mt-8"
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.4, delay: projects.length * 0.04, ease }}
+        >
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-text-muted text-sm hover:text-text transition-colors duration-150"
+          >
+            See all on GitHub &rarr;
+          </a>
+        </motion.p>
+      )}
     </section>
   );
 }

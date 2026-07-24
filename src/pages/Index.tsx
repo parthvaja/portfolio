@@ -1,32 +1,37 @@
-import { User, Briefcase, FolderOpen, Cpu, Mail } from "lucide-react";
-import { NavBar } from "@/components/ui/tubelight-navbar";
+import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import About from "@/components/About";
+import Now from "@/components/Now";
 import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
+import Education from "@/components/Education";
 import Contact from "@/components/Contact";
+import Footer from "@/components/Footer";
+import Cursor from "@/components/Cursor";
+import Spotlight from "@/components/Spotlight";
 
-const navItems = [
-  { name: "About", url: "#about", icon: User },
-  { name: "Experience", url: "#experience", icon: Briefcase },
-  { name: "Projects", url: "#projects", icon: FolderOpen },
-  { name: "Skills", url: "#skills", icon: Cpu },
-  { name: "Contact", url: "#contact", icon: Mail },
-];
-
-const Index = () => {
+export default function Index() {
   return (
-    <div className="min-h-screen bg-background">
-      <NavBar items={navItems} />
-      <Hero />
-      <About />
-      <Experience />
-      <Projects />
-      <Skills />
-      <Contact />
+    <div className="min-h-screen bg-bg relative">
+      <Cursor />
+      <Spotlight />
+      <Header />
+      <main className="relative z-10">
+        <Hero />
+        <hr className="border-border max-w-grid mx-auto" />
+        <Now />
+        <hr className="border-border max-w-grid mx-auto" />
+        <Experience />
+        <hr className="border-border max-w-grid mx-auto" />
+        <Projects />
+        <hr className="border-border max-w-grid mx-auto" />
+        <Skills />
+        <hr className="border-border max-w-grid mx-auto" />
+        <Education />
+        <hr className="border-border max-w-grid mx-auto" />
+        <Contact />
+      </main>
+      <Footer />
     </div>
   );
-};
-
-export default Index;
+}
