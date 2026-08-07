@@ -1,10 +1,11 @@
 import { profile } from "@/content/site";
 
-export default function Footer() {
+export function Footer() {
   return (
-    <footer className="border-t border-border py-8 text-center">
-      <p className="font-mono text-xs text-text-faint tracking-tight">
-        {profile.name} · {new Date().getFullYear()} · React, TypeScript, Tailwind
+    <footer className="border-t border-border py-8 px-6">
+      <p className="text-center font-mono text-xs text-text-faint">
+        {profile.name} · {new Date().getFullYear()} · built with Next.js,
+        d3-force, and the Vercel AI SDK
       </p>
     </footer>
   );

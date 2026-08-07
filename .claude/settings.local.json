@@ -2,7 +2,15 @@
   "permissions": {
     "allow": [
       "Bash(npm install:*)",
-      "Bash(npx tsc:*)"
+      "Bash(npx tsc:*)",
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --no-turbopack --use-npm)",
+      "Bash(mv Claude.md /tmp/Claude.md.bak)",
+      "Bash(mv public:*)",
+      "Bash(mv /tmp/Claude.md.bak Claude.md)",
+      "Bash(cp /tmp/public.bak/favicon.ico public/favicon.ico)",
+      "Bash(rm -rf /tmp/public.bak)",
+      "Bash(rm:*)",
+      "Bash(npm run:*)"
     ]
   }
 }

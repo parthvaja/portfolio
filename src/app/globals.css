@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/* ── Design tokens ── */
+:root {
+  --bg: #0B0B0C;
+  --bg-subtle: #141416;
+  --surface: #1A1A1D;
+  --border: #262629;
+  --text: #F2F0ED;
+  --text-muted: #9A968F;
+  --text-faint: #605C55;
+  --accent: #E8734A;
+  --accent-soft: rgba(232, 115, 74, 0.12);
+  --graph-node: #E8734A;
+  --graph-edge: rgba(154, 150, 143, 0.25);
+  --graph-active: #F2F0ED;
+}
+
+[data-theme="light"] {
+  --bg: #FAF8F5;
+  --bg-subtle: #F0EDE8;
+  --surface: #E8E5E0;
+  --border: #D4D0CA;
+  --text: #1A1A1D;
+  --text-muted: #605C55;
+  --text-faint: #9A968F;
+  --accent: #E8734A;
+  --accent-soft: rgba(232, 115, 74, 0.12);
+  --graph-node: #E8734A;
+  --graph-edge: rgba(26, 26, 29, 0.2);
+  --graph-active: #1A1A1D;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-faint: var(--text-faint);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-graph-node: var(--graph-node);
+  --color-graph-edge: var(--graph-edge);
+  --color-graph-active: var(--graph-active);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-instrument-serif);
+}
+
+/* ── Base ── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+/* ── Focus rings ── */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-subtle);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Selection ── */
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
