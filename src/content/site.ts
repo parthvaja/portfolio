@@ -89,7 +89,7 @@ export const social = {
   github: "https://github.com/parthvaja",
   linkedin: "https://linkedin.com/in/parth-vaja",
   email: "parthmv1@umbc.edu",
-  resume: "", // Add your Google Drive resume link here, e.g. "https://drive.google.com/file/d/YOUR_ID/view"
+  resume: "https://drive.google.com/file/d/1nev7t1sDkr0MKcsBqAjyeJKQLGoCgyqo/view",
 };
 
 /* ── Roles ── */
