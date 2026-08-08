@@ -10,7 +10,24 @@
       "Bash(cp /tmp/public.bak/favicon.ico public/favicon.ico)",
       "Bash(rm -rf /tmp/public.bak)",
       "Bash(rm:*)",
-      "Bash(npm run:*)"
+      "Bash(npm run:*)",
+      "Bash(wc -c \"D:/git/portfolio/public/logos/\"*.svg)",
+      "Bash(curl -sL \"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg\" -o react.svg)",
+      "Bash(curl -sL \"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg\" -o nextjs.svg)",
+      "Bash(curl -sL \"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg\" -o postgresql.svg)",
+      "Bash(curl -sL \"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg\" -o docker.svg)",
+      "Bash(curl -sL \"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg\" -o fastapi.svg)",
+      "Bash(curl -sL \"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg\" -o redis.svg)",
+      "Bash(curl -sL \"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg\" -o pytorch.svg)",
+      "Bash(curl -sL \"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dot-net/dot-net-original.svg\" -o dotnet.svg)",
+      "Bash(curl -sL \"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg\" -o springboot.svg)",
+      "Bash(curl -sL \"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg\" -o git.svg)",
+      "Bash(curl -sL \"https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/amazonwebservices.svg\" -o aws_raw.svg)",
+      "Bash(curl -sL \"https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/langchain.svg\" -o langchain_raw.svg)",
+      "Bash(curl -sL \"https://huggingface.co/front/assets/huggingface_logo-noborder.svg\" -o huggingface.svg)",
+      "Read(//tmp/avi-portfolio/**)",
+      "Read(//tmp/avi-portfolio/src/**)",
+      "Bash(find /tmp/avi-portfolio/src -name \"*.ts\" -exec grep -l \"streamAiResponse\" {} \\\\;)"
     ]
   }
 }

@@ -5,25 +5,18 @@ import { motion, useInView } from "framer-motion";
 import { roles } from "@/content/site";
 import { LineageGraph } from "./LineageGraph";
 
-// Map each role to relevant lineage graph nodes (by company)
-// BeOne = the full lineage graph (it's their system)
-// Knovos SE = ingestion/processing nodes
-// Knovos Intern = ETL/search nodes
+// Map each role to relevant lineage graph nodes (skills & systems they used)
 const roleNodeSubsets: Record<string, string[]> = {
   "BeOne Medicines": [
-    "raw_transactions", "raw_accounts", "raw_products", "stg_invoices", "stg_regions",
-    "sp_transform_sales", "sp_enrich_accounts", "sp_build_inventory", "sp_aggregate_daily",
-    "sp_calc_margins", "dim_account", "dim_product", "fct_sales", "fct_inventory",
-    "agg_daily_revenue", "agg_margin_report", "rpt_exec_summary", "rpt_ops_dashboard",
+    "python", "sql", "sqlglot", "networkx", "lineage", "langchain",
+    "copilot", "sharepoint", "redshift", "docker",
   ],
   "Knovos-SE": [
-    "raw_transactions", "raw_accounts", "sp_transform_sales", "sp_enrich_accounts",
-    "fct_sales", "dim_account", "sp_aggregate_daily", "agg_daily_revenue",
-    "rpt_exec_summary",
+    "csharp", "java", "sql", "redis", "spring", "ingestion", "ocr",
+    "restapi", "redaction", "postgres", "docker", "production",
   ],
   "Knovos-Intern": [
-    "raw_products", "stg_invoices", "sp_build_inventory", "fct_inventory",
-    "dim_product", "sp_calc_margins", "agg_margin_report", "rpt_ops_dashboard",
+    "java", "sql", "nlp", "hadoop", "solr", "etl", "spring", "production",
   ],
 };
 
@@ -31,6 +24,19 @@ function getRoleKey(role: typeof roles[number]): string {
   if (role.company === "BeOne Medicines") return "BeOne Medicines";
   if (role.title.includes("Intern")) return "Knovos-Intern";
   return "Knovos-SE";
+}
+
+function getDuration(start: string, end: string): string {
+  // Simple duration calc
+  const startDate = new Date(start);
+  const endDate = end === "Present" ? new Date() : new Date(end);
+  const months = Math.round((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24 * 30));
+  if (months >= 12) {
+    const years = Math.floor(months / 12);
+    const rem = months % 12;
+    return rem > 0 ? `~${years} Year${years > 1 ? "s" : ""} ${rem} Month${rem > 1 ? "s" : ""}` : `~${years} Year${years > 1 ? "s" : ""}`;
+  }
+  return `${months} Month${months > 1 ? "s" : ""}`;
 }
 
 export function Experience() {
@@ -68,20 +74,21 @@ export function Experience() {
   return (
     <section id="experience" ref={ref} className="py-32 px-6">
       <div className="mx-auto max-w-6xl">
+        {/* Big serif title — matching "Destructuring My Work Experience." */}
         <motion.h2
-          className="mb-16 font-serif text-text"
-          style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}
+          className="mb-20 font-serif text-text font-medium"
+          style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)" }}
           initial={{ opacity: 0, y: 12 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
         >
-          Tracing Lineage
+          Tracing My Work Lineage.
         </motion.h2>
 
-        <div className="flex gap-12">
-          {/* Left: Lineage graph that filters per role */}
+        <div className="flex gap-16">
+          {/* Left: Lineage graph — filters per role (like the robot disassembling) */}
           <div className="hidden lg:block lg:w-[400px] lg:flex-shrink-0">
-            <div className="sticky top-32 h-[500px] rounded-xl border border-border bg-surface/30 overflow-hidden">
+            <div className="sticky top-32 h-[500px] rounded-2xl border border-border bg-surface/30 overflow-hidden">
               <LineageGraph activeNodes={activeNodeSet} />
               <div className="absolute bottom-3 left-3 font-mono text-[10px] text-text-faint">
                 {activeNodeSet.size} nodes active
@@ -89,16 +96,12 @@ export function Experience() {
             </div>
           </div>
 
-          {/* Right: Timeline */}
-          <div className="relative flex-1">
-            {/* Timeline line */}
-            <div className="absolute left-0 top-0 bottom-0 w-px bg-border md:left-4" />
-
+          {/* Right: Experience entries — "Title @ Company" format */}
+          <div className="flex-1 space-y-24">
             {roles.map((role, i) => (
               <motion.div
                 key={`${role.company}-${role.title}`}
                 ref={(el) => { roleRefs.current[i] = el; }}
-                className="relative mb-16 pl-10 md:pl-14"
                 initial={{ opacity: 0, y: 12 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{
@@ -107,61 +110,37 @@ export function Experience() {
                   ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
                 }}
               >
-                {/* Timeline dot */}
-                <div
-                  className={`absolute top-2 left-0 md:left-4 h-3 w-3 -translate-x-1/2 rounded-full border-2 transition-colors ${
-                    role.current
-                      ? "border-accent bg-accent"
-                      : i === activeIndex
-                        ? "border-accent bg-transparent"
-                        : "border-border bg-transparent"
-                  }`}
-                />
+                {/* Title @ Company */}
+                <h3 className="text-2xl font-bold text-text md:text-3xl">
+                  {role.title} @{" "}
+                  <span className="text-accent">{role.company}</span>
+                </h3>
 
-                {/* Role header */}
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <h3 className="text-lg font-medium text-accent">
-                    {role.company}
-                  </h3>
-                  <span className="text-sm text-text">{role.title}</span>
-                  <span className="font-mono text-xs text-text-faint">
-                    {role.start} – {role.end}
-                    {role.location && ` · ${role.location}`}
-                  </span>
-                </div>
+                {/* Date + duration */}
+                <p className="mt-2 text-base font-semibold text-accent">
+                  {role.start} – {role.end} ({getDuration(role.start, role.end)})
+                </p>
 
                 {/* Summary */}
-                <p className="mt-2 text-sm text-text-muted">{role.summary}</p>
+                <p className="mt-4 text-base text-text-muted">{role.summary}</p>
 
-                {/* Bullets */}
-                <ul className="mt-4 space-y-2">
+                {/* Bullets with bold keywords */}
+                <ul className="mt-6 space-y-3">
                   {role.bullets.map((bullet, bi) => (
                     <li
                       key={bi}
-                      className="flex gap-2 text-sm leading-relaxed text-text-muted"
+                      className="flex gap-3 text-base leading-relaxed text-text-muted"
                     >
-                      <span className="mt-1.5 h-1 w-1 flex-shrink-0 rounded-full bg-accent" />
-                      {bullet}
+                      <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-text" />
+                      <span dangerouslySetInnerHTML={{
+                        __html: highlightKeywords(bullet)
+                      }} />
                     </li>
                   ))}
                 </ul>
 
-                {/* Metrics */}
-                {role.metrics && role.metrics.length > 0 && (
-                  <div className="mt-4 flex flex-wrap gap-3">
-                    {role.metrics.map((m) => (
-                      <span
-                        key={m.label}
-                        className="rounded-full bg-accent-soft px-2.5 py-0.5 font-mono text-xs text-accent"
-                      >
-                        {m.value} {m.label}
-                      </span>
-                    ))}
-                  </div>
-                )}
-
                 {/* Stack */}
-                <p className="mt-3 font-mono text-xs text-text-faint">
+                <p className="mt-4 font-mono text-xs text-text-faint">
                   {role.stack.join(" · ")}
                 </p>
               </motion.div>
@@ -171,4 +150,30 @@ export function Experience() {
       </div>
     </section>
   );
+}
+
+// Bold specific technical keywords in bullets
+function highlightKeywords(text: string): string {
+  const keywords = [
+    ".NET", "C#", "Java", "Python", "SQL", "Redis", "Redshift",
+    "sqlglot", "networkx", "Spring Boot", "Hadoop MapReduce",
+    "Apache Solr", "Stanford NLP", "OpenNLP", "Kerberos",
+    "Microsoft OCR", "SharePoint", "Copilot Studio",
+    "REST API", "multithreading", "AWS EC2",
+    "99.5%", "40%", "35%", "98%", "90%", "94%", "70%", "20%",
+    "5M+", "2M+", "1M+", "100K+", "500K+", "200+", "60+",
+    "$200K/yr", "$200K",
+    "Next.js", "Node.js", "GraphQL", "TypeScript",
+    "React Native", "FastAPI", "Docker",
+  ];
+
+  let result = text;
+  for (const kw of keywords) {
+    const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    result = result.replace(
+      new RegExp(`(${escaped})`, "g"),
+      "<strong class='text-text font-semibold'>$1</strong>"
+    );
+  }
+  return result;
 }

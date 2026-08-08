@@ -1,4 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
-  <rect fill="#00758F" width="48" height="48" rx="6"/>
-  <text x="24" y="30" fill="#fff" font-family="sans-serif" font-weight="bold" font-size="16" text-anchor="middle">SQL</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Database cylinder -->
+  <ellipse cx="64" cy="30" rx="44" ry="16" fill="#4479A1"/>
+  <path d="M20 30v68c0 8.8 19.7 16 44 16s44-7.2 44-16V30c0 8.8-19.7 16-44 16S20 38.8 20 30z" fill="#336791"/>
+  <ellipse cx="64" cy="30" rx="44" ry="16" fill="#4479A1"/>
+  <!-- Middle ring -->
+  <path d="M20 62c0 8.8 19.7 16 44 16s44-7.2 44-16" fill="none" stroke="#5A9FD4" stroke-width="2" opacity=".6"/>
+  <!-- Lower ring -->
+  <path d="M20 82c0 8.8 19.7 16 44 16s44-7.2 44-16" fill="none" stroke="#5A9FD4" stroke-width="2" opacity=".4"/>
+  <!-- Highlight on top -->
+  <ellipse cx="64" cy="28" rx="30" ry="8" fill="#5A9FD4" opacity=".3"/>
 </svg>

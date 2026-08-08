@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback, KeyboardEvent } from "react";
-import { motion, useInView } from "framer-motion";
 import { profile, social, availability, roles, projects, skills, education } from "@/content/site";
 
 /* ── Types ── */
@@ -13,15 +12,13 @@ interface TerminalLine {
 
 /* ── Local command handlers ── */
 
-const BANNER = `
-  ____            _   _      __     __    _
- |  _ \\ __ _ _ __| |_| |__   \\ \\   / /_ _(_) __ _
- | |_) / _\` | '__| __| '_ \\   \\ \\ / / _\` | |/ _\` |
- |  __/ (_| | |  | |_| | | |   \\ V / (_| | | (_| |
- |_|   \\__,_|_|   \\__|_| |_|    \\_/ \\__,_| |\\__,_|
-                                        _/ |
-                                       |__/
-Welcome to Parth's terminal. Type 'help' for commands.
+const BANNER = `Portfolio OS v1.0.0 [Parth Vaja Edition]
+Loading modules... done.
+Initializing file system... done.
+AI assistant ready.
+
+Type "help" to see available commands.
+Type "ai <message>" to chat with an AI that knows about Parth.
 `;
 
 function formatHelp(): string {
@@ -104,10 +101,11 @@ const LOCAL_COMMANDS: Record<string, () => string> = {
 
 /* ── Terminal Component ── */
 
-export function Terminal() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const inView = useInView(sectionRef, { once: true, margin: "-100px" });
+interface TerminalProps {
+  embedded?: boolean;
+}
 
+export function Terminal({ embedded = false }: TerminalProps) {
   const [lines, setLines] = useState<TerminalLine[]>([
     { type: "output", content: BANNER },
   ]);
@@ -125,6 +123,13 @@ export function Terminal() {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
   }, [lines]);
+
+  // Auto-focus when embedded terminal is shown
+  useEffect(() => {
+    if (embedded) {
+      inputRef.current?.focus();
+    }
+  }, [embedded]);
 
   const addLine = useCallback((line: TerminalLine) => {
     setLines((prev) => [...prev, line]);
@@ -204,7 +209,7 @@ export function Terminal() {
     const trimmed = input.trim();
     if (!trimmed || isStreaming) return;
 
-    addLine({ type: "input", content: `$ ${trimmed}` });
+    addLine({ type: "input", content: `parth@portfolio:~$ ${trimmed}` });
     setHistory((prev) => [trimmed, ...prev]);
     setHistoryIndex(-1);
     setInput("");
@@ -222,7 +227,7 @@ export function Terminal() {
       if (!msg) {
         addLine({
           type: "output",
-          content: "Usage: ai <message>\nExample: ai tell me about Verdict",
+          content: 'Usage: ai <message>\nExample: ai tell me about Verdict',
         });
         return;
       }
@@ -264,80 +269,75 @@ export function Terminal() {
     }
   };
 
-  return (
-    <section id="terminal" ref={sectionRef} className="py-32 px-6">
-      <div className="mx-auto max-w-3xl">
-        <motion.h2
-          className="mb-8 font-serif text-text"
-          style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}
-          initial={{ opacity: 0, y: 12 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
-        >
-          Terminal
-        </motion.h2>
+  const terminalContent = (
+    <div className="overflow-hidden rounded-2xl border border-border shadow-2xl">
+      {/* Title bar — macOS style */}
+      <div className="flex items-center justify-between border-b border-white/10 bg-[#1E1B2E] px-4 py-3">
+        <div className="flex gap-2">
+          <div className="h-3 w-3 rounded-full bg-[#FF5F57]" />
+          <div className="h-3 w-3 rounded-full bg-[#FEBC2E]" />
+          <div className="h-3 w-3 rounded-full bg-[#28C840]" />
+        </div>
+        <span className="font-mono text-xs text-white/40">
+          parth@portfolio:~
+        </span>
+      </div>
 
-        <motion.div
-          className="overflow-hidden rounded-xl border border-border bg-surface shadow-2xl"
-          initial={{ opacity: 0, y: 12 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.1, duration: 0.5, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
-        >
-          {/* Title bar */}
-          <div className="flex items-center gap-2 border-b border-border bg-bg-subtle px-4 py-3">
-            <div className="flex gap-1.5">
-              <div className="h-3 w-3 rounded-full bg-[#FF5F57]" />
-              <div className="h-3 w-3 rounded-full bg-[#FEBC2E]" />
-              <div className="h-3 w-3 rounded-full bg-[#28C840]" />
-            </div>
-            <span className="ml-2 font-mono text-xs text-text-faint">
-              parth@portfolio ~ %
-            </span>
-          </div>
-
-          {/* Terminal body */}
+      {/* Terminal body */}
+      <div
+        ref={scrollRef}
+        className="h-[500px] overflow-y-auto bg-[#1E1B2E] p-5 font-mono text-sm"
+        onClick={() => inputRef.current?.focus()}
+      >
+        {lines.map((line, i) => (
           <div
-            ref={scrollRef}
-            className="h-[400px] overflow-y-auto p-4 font-mono text-sm"
-            onClick={() => inputRef.current?.focus()}
+            key={i}
+            className={`whitespace-pre-wrap break-words leading-relaxed ${
+              line.type === "input"
+                ? "text-green-400"
+                : line.type === "error"
+                  ? "text-red-400"
+                  : "text-gray-300"
+            }`}
           >
-            {lines.map((line, i) => (
-              <div
-                key={i}
-                className={`whitespace-pre-wrap break-words ${
-                  line.type === "input"
-                    ? "text-accent"
-                    : line.type === "error"
-                      ? "text-red-400"
-                      : "text-text-muted"
-                }`}
-              >
-                {line.content}
-              </div>
-            ))}
-
-            {/* Input line */}
-            <div className="mt-1 flex items-center gap-2">
-              <span className="text-accent">$</span>
-              <input
-                ref={inputRef}
-                type="text"
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={handleKeyDown}
-                className="flex-1 bg-transparent text-text outline-none caret-accent"
-                placeholder={isStreaming ? "waiting..." : "type a command..."}
-                disabled={isStreaming}
-                autoComplete="off"
-                spellCheck={false}
-              />
-              {/* Blinking caret */}
-              {!isStreaming && (
-                <span className="animate-pulse text-accent">&#x258C;</span>
-              )}
-            </div>
+            {line.content}
           </div>
-        </motion.div>
+        ))}
+
+        {/* Input line */}
+        <div className="mt-1 flex items-center gap-2">
+          <span className="text-green-400">parth@portfolio:~$</span>
+          <input
+            ref={inputRef}
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={handleKeyDown}
+            className="flex-1 bg-transparent text-white outline-none caret-green-400"
+            placeholder={isStreaming ? "waiting..." : ""}
+            disabled={isStreaming}
+            autoComplete="off"
+            spellCheck={false}
+          />
+          {/* Blinking cursor */}
+          {!isStreaming && (
+            <span className="animate-pulse text-green-400">&#x2588;</span>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+
+  // If embedded (inside Projects tab), render just the terminal
+  if (embedded) {
+    return <div className="mx-auto max-w-4xl">{terminalContent}</div>;
+  }
+
+  // Standalone section (fallback, not used in current layout)
+  return (
+    <section id="terminal" className="py-32 px-6">
+      <div className="mx-auto max-w-4xl">
+        {terminalContent}
       </div>
     </section>
   );

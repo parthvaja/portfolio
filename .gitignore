@@ -42,5 +42,13 @@ yarn-error.log*
 next-env.d.ts
 
 
+# Claude / AI agent files
+CLAUDE.md
 Claude.md
-.claude
+.claude/
+video/frames/
+video/*.mp4
+skills-lock.json
+SKILL.md
+.agents
+video/REFERENCE_SITE_ANALYSIS.md
